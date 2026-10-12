@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome - Wina Bwangu</title>
+
+  <style>
+    :root {
+      --navy: #1f3a6e;
+      --ink: #101a2c;
+      --soft: #5a6577;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --chip: #eef1f6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- HERO (photo background + top navigation) ---------- */
+    .hero {
+      position: relative;
+      min-height: 660px;
+      padding: 0 24px 150px;
+      color: #ffffff;
+      /* The photo is portrait, so on wide screens it sits on the
+         right at full hero height: the whole building tip down to
+         the road shows, and nothing is stretched. */
+      background:
+        linear-gradient(90deg, #0f1c36 0, #0f1c36 calc(100% - 620px),
+                        rgba(15, 28, 54, 0) calc(100% - 430px)),
+        url("media/login%20wall.jpg") right center / auto 100% no-repeat;
+      background-color: #0f1c36;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      margin-right: auto;
+    }
+
+    .logo i {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: var(--navy);
+      border-radius: 50%;
+      font-style: normal;
+      font-size: 14px;
+    }
+
+    .nav a.link {
+      font-size: 14px;
+      color: #e6ecf5;
+    }
+
+    .nav a.link:hover { color: #ffffff; text-decoration: underline; }
+
+    .heroText {
+      max-width: 1100px;
+      margin: 70px auto 0;
+    }
+
+    .heroText h1 {
+      margin: 0 0 14px;
+      max-width: 14ch;
+      font-size: clamp(38px, 7vw, 62px);
+      line-height: 1.08;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .heroText p {
+      margin: 0 0 26px;
+      max-width: 46ch;
+      color: #dbe4f1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 26px;
+      border: none;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffffff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { filter: brightness(1.15); }
+
+    .btn.light {
+      background: var(--chip);
+      color: var(--navy);
+      min-height: 36px;
+      padding: 0 16px;
+      font-size: 13.5px;
+    }
+
+    /* ---------- SEARCH CARD, overlapping the hero ---------- */
+    .search {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: -90px auto 0;
+      padding: 18px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(16, 26, 44, 0.16);
+    }
+
+    .searchRow {
+      display: flex;
+      gap: 12px;
+    }
+
+    .searchRow input {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid #dfe5ee;
+      border-radius: 999px;
+      font: inherit;
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 12px;
+      text-align: left;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: var(--chip);
+      font: inherit;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .chip small {
+      display: block;
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--soft);
+    }
+
+    .chip.on {
+      border-color: var(--navy);
+      background: #e4eaf6;
+    }
+
+    /* ---------- BOOTH CARDS ---------- */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 70px 24px 0;
+    }
+
+    h2 {
+      margin: 0 0 22px;
+      font-size: clamp(24px, 4vw, 30px);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      overflow: hidden;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 8px 28px rgba(16, 26, 44, 0.09);
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card .body { padding: 16px 18px 20px; }
+    .card h3 { margin: 0 0 2px; font-size: 18px; }
+    .card .sub { margin: 0 0 8px; font-size: 12.5px; color: var(--soft); }
+    .card p { margin: 0 0 14px; font-size: 13.5px; color: var(--soft); }
+
+    .empty {
+      display: none;
+      padding: 24px 0;
+      color: var(--soft);
+    }
+
+    /* ---------- FEATURE SPLIT ---------- */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 8px 28px rgba(16, 26, 44, 0.07);
+    }
+
+    .split img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 22px;
+    }
+
+    .split .txt { padding: 6px 10px 14px; }
+    .split p { color: var(--soft); max-width: 44ch; }
+
+    .facts {
+      display: flex;
+      gap: 26px;
+      margin: 18px 0 24px;
+    }
+
+    .facts b { display: block; font-size: 26px; color: var(--navy); }
+    .facts span { font-size: 12.5px; color: var(--soft); }
+
+    footer {
+      margin-top: 70px;
+      padding: 26px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--soft);
+    }
+
+    @media (min-width: 860px) {
+      .split { grid-template-columns: 1.05fr 1fr; }
+    }
+
+    /* Narrow screens are portrait too, so the photo can fill it */
+    @media (max-width: 900px) {
+      .hero {
+        background:
+          linear-gradient(rgba(12, 24, 48, 0.35), rgba(12, 24, 48, 0.7)),
+          url("media/login%20wall.jpg") center top / cover no-repeat;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .chips { grid-template-columns: repeat(2, 1fr); }
+      .searchRow { flex-direction: column; }
+      .nav a.link { display: none; }
+      .hero { padding-bottom: 130px; }
+    }
+
+    :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+    .hero :focus-visible { outline-color: #ffffff; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <nav class="nav">
+      <a class="logo" href="index.html"><i>WB</i>Wina Bwangu</a>
+      <a class="link" href="#top">Home</a>
+      <a class="link" href="#booths">Booths</a>
+      <a class="link" href="#about">About</a>
+      <a class="link" href="main.html">Sign in</a>
+    </nav>
+
+    <div class="heroText" id="top">
+      <h1>Your Nearest Wina Bwangu Booth</h1>
+      <p>Mobile money and bank services across Lusaka. Agents capture
+         transactions, track credit limits and see commission at a glance.</p>
+      <a class="btn" href="main.html">Agent sign in</a>
+    </div>
+  </header>
+
+  <!-- ===== SEARCH + SERVICE FILTER ===== -->
+  <div class="search">
+    <div class="searchRow">
+      <input type="search" id="q" placeholder="Search a booth or area, e.g. Kabwata" aria-label="Search booths">
+      <a class="btn" href="#booths">Search booths</a>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <!-- ===== BOOTH CARDS ===== -->
+  <section id="booths">
+    <h2>Our Mobile Booths</h2>
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="empty">No booth matches that search.</p>
+  </section>
+
+  <!-- ===== FEATURE SPLIT ===== -->
+  <section id="about">
+    <div class="split">
+      <img src="media/main%20image.jpg" alt="Lusaka skyline">
+      <div class="txt">
+        <h2>Serve Customers Faster, Near You</h2>
+        <p>Every booth offers a different mix of services. The terminal only
+           shows what your booth offers and stops any transaction larger than
+           the credit left on that service.</p>
+        <div class="facts">
+          <div><b>6</b><span>Booths</span></div>
+          <div><b>5</b><span>Services</span></div>
+          <div><b>308</b><span>Transactions</span></div>
+        </div>
+        <a class="btn" href="main.html">Open the terminal</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Wina Bwangu &middot; Lusaka, Zambia</footer>
+
+<script>
+  /* Booth data, same as the terminal: image, name and services. */
+  var BOOTHS = [
+    { id: "Wina1", place: "Lusaka CPD",  img: "lusaka.webp",
+      services: ["Airtel Money", "MTN Money", "Zamtel Money", "Zanaco", "FNB"] },
+    { id: "Wina2", place: "Libala",      img: "Libala.webp",
+      services: ["Airtel Money", "MTN Money", "Zamtel Money", "FNB"] },
+    { id: "Wina3", place: "Kabwata",     img: "kabwata.webp",
+      services: ["Airtel Money", "MTN Money", "Zamtel Money", "Zanaco", "FNB"] },
+    { id: "Wina4", place: "Mandevu",     img: "mandevu.webp",
+      services: ["Airtel Money", "MTN Money", "Zamtel Money"] },
+    { id: "Wina5", place: "Woodlands",   img: "woodlands.webp",
+      services: ["Airtel Money", "MTN Money", "Zanaco", "FNB"] },
+    { id: "Wina6", place: "Matero East", img: "materoEast.jpg",
+      services: ["Airtel Money", "MTN Money", "Zamtel Money"] }
+  ];
+
+  var SERVICES = ["Airtel Money", "MTN Money", "Zamtel Money", "Zanaco", "FNB"];
+  var chosen = "";
+
+  var chipsBox = document.getElementById("chips");
+  var cardsBox = document.getElementById("cards");
+  var q = document.getElementById("q");
+
+  /* service filter chips (click again to clear) */
+  SERVICES.forEach(function (name) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.innerHTML = "<small>Service</small>" + name;
+    b.onclick = function () {
+      chosen = (chosen === name) ? "" : name;
+      Array.prototype.forEach.call(chipsBox.children, function (c) {
+        c.classList.toggle("on", c === b && chosen !== "");
+      });
+      draw();
+    };
+    chipsBox.appendChild(b);
+  });
+
+  function draw() {
+    var text = q.value.trim().toLowerCase();
+    cardsBox.innerHTML = "";
+    var shown = 0;
+
+    BOOTHS.forEach(function (b) {
+      var hit = (b.id + " " + b.place).toLowerCase().indexOf(text) !== -1;
+      var has = !chosen || b.services.indexOf(chosen) !== -1;
+      if (!hit || !has) return;
+      shown++;
+
+      var card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML =
+        '<img src="media/' + encodeURI(b.img) + '" alt="' + b.id + ' - ' + b.place + '" loading="lazy">' +
+        '<div class="body">' +
+          '<h3>' + b.id + ' - ' + b.place + '</h3>' +
+          '<div class="sub">' + b.services.length + ' of 5 services</div>' +
+          '<p>' + b.services.join(", ") + '</p>' +
+          '<a class="btn light" href="main.html">Sign in to this booth</a>' +
+        '</div>';
+      cardsBox.appendChild(card);
+    });
+
+    document.getElementById("empty").style.display = shown ? "none" : "block";
+  }
+
+  q.addEventListener("input", draw);
+  draw();
+</script>
+
+</body>
+</html>

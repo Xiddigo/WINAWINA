@@ -1,0 +1,1133 @@
+/* ============================================================
+   Wina Bwangu Web App - Stylesheet
+   Assignment Logbook Exercise 2
+
+   Written mobile-first: the plain rules are the phone layout,
+   and the media queries near the bottom ADD columns as the
+   screen gets wider. Nothing is ever hidden on a small screen,
+   the layout just reflows.
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. COLOUR AND SIZE VARIABLES
+
+   Declaring colours once here means changing the whole look is
+   a one-line edit. Anywhere below, var(--green) reads this value.
+   ------------------------------------------------------------ */
+:root {
+  --ink:   #142430;   /* main text                */
+  --soft:  #4a5c6a;   /* secondary / muted text   */
+  --paper: #f7fbfd;   /* card background          */
+  --shell: #d3e5ee;   /* page background          */
+  --line:  #bcd2dd;   /* borders                  */
+  --side:  #24566d;   /* sidebar, headings        */
+
+  --green: #1e7a4c;   /* normal / success         */
+  --amber: #b8800f;   /* warning                  */
+  --red:   #b23a2e;   /* error / danger           */
+
+  --tap: 44px;        /* smallest comfortable touch target */
+}
+
+
+/* ------------------------------------------------------------
+   2. RESET AND PAGE BASICS
+   ------------------------------------------------------------ */
+
+/* border-box means padding is counted INSIDE an element's width.
+   Without it, adding padding makes boxes wider than you asked for
+   and layouts drift. This one line prevents a lot of confusion. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--shell);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+
+/* ------------------------------------------------------------
+   3. APP SHELL: SIDEBAR + CONTENT
+
+   Layout follows the dashboard design: a dark sidebar with the
+   agent's profile and the navigation on the left, and a light
+   content area with a welcome bar on the right.
+   ------------------------------------------------------------ */
+#appScreen {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  flex: 0 0 232px;
+  width: 232px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: var(--side);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 0 22px 14px;
+  overflow-y: auto;
+}
+
+.profile {
+  text-align: center;
+  padding-right: 14px;
+}
+
+.avatar {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  border: 3px solid #8fb7c9;
+  background: #3b7691;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.profile .pname {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile #agentName {
+  display: block;
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: #b9d3df;
+}
+
+nav {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+nav button {
+  min-height: var(--tap);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: none;
+  border: none;
+  border-radius: 24px 0 0 24px;   /* the tab merges into the content area */
+  font: inherit;
+  text-align: left;
+  color: #d5e6ee;
+  cursor: pointer;
+}
+
+nav button .ico {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+nav button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* app.js adds and removes this class. */
+nav button.active {
+  background: var(--shell);
+  color: var(--side);
+  font-weight: 600;
+}
+
+.sidebar #signOutBtn {
+  margin: auto 14px 0 0;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 28px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--side);
+}
+
+.topbar p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.topbar #txCount {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--shell);
+  font-size: 12.5px;
+  color: var(--side);
+  font-weight: 600;
+}
+
+/* Phone and small tablet: the sidebar becomes a top strip */
+@media (max-width: 800px) {
+  #appScreen { flex-direction: column; }
+
+  .sidebar {
+    flex: none;
+    width: 100%;
+    height: auto;
+    position: static;
+    padding: 14px 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    padding: 0;
+  }
+
+  .avatar { width: 40px; height: 40px; margin: 0; font-size: 15px; border-width: 2px; }
+
+  .sidebar #signOutBtn { margin: 0 0 0 auto; padding: 0 14px; }
+
+  nav {
+    order: 3;
+    width: 100%;
+    margin-top: 0;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 4px;
+  }
+
+  nav button {
+    flex: 0 0 auto;
+    border-radius: 20px;
+    padding: 0 14px;
+  }
+
+  .topbar { padding: 14px 16px; }
+}
+
+
+/* ------------------------------------------------------------
+   5. PAGE LAYOUT
+   ------------------------------------------------------------ */
+main {
+  max-width: 1140px;    /* stops lines getting too long on a big monitor */
+  margin: 0 auto;       /* centres the content */
+  padding: 18px 16px 70px;
+}
+
+/* Only the panel with class "active" is shown.
+   This is the whole mechanism behind the tabs. */
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.panel h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+}
+
+.lead {
+  margin: 0 0 18px;
+  color: var(--soft);
+  max-width: 70ch;      /* ch = width of a "0"; keeps lines readable */
+}
+
+/* One column by default. The media query at the bottom turns
+   this into two columns on a wider screen. */
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  margin-bottom: 18px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.card h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+
+/* ------------------------------------------------------------
+   6. FORM FIELDS
+   ------------------------------------------------------------ */
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field .sub {
+  font-weight: 400;
+  color: var(--soft);
+}
+
+select,
+input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+select:disabled {
+  background: var(--shell);
+  color: var(--soft);
+  cursor: not-allowed;
+}
+
+/* app.js adds "invalid" to the .field wrapper when a check fails.
+   That one class turns the border red AND reveals the message. */
+.field.invalid select,
+.field.invalid input {
+  border-color: var(--red);
+  background: #f9e6e3;
+}
+
+.error {
+  display: none;               /* hidden until needed */
+  color: var(--red);
+  font-size: 12.5px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.field.invalid .error {
+  display: block;              /* revealed by the invalid class */
+}
+
+/* the grey "Location: Kabwata" strips under the dropdowns */
+.readout {
+  display: flex;
+  justify-content: space-between;
+  background: var(--shell);
+  padding: 9px 12px;
+  border-radius: 6px;
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--soft);
+}
+
+.readout b {
+  color: var(--ink);
+}
+
+/* the live revenue / tax / net calculation box */
+.calc {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 18px 0;
+}
+
+.calc div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 13.5px;
+}
+
+.calc div.total {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding-top: 8px;
+  font-weight: 600;
+}
+
+
+/* ------------------------------------------------------------
+   7. BUTTONS
+   ------------------------------------------------------------ */
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  min-height: var(--tap);
+  padding: 0 20px;
+  background: var(--green);
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* the quieter secondary button */
+.btn.ghost {
+  background: none;
+  color: var(--soft);
+  border: 1px solid var(--line);
+}
+
+
+/* ------------------------------------------------------------
+   8. DATA BARS
+
+   A data bar is just one div inside another. The outer is the
+   full-width grey track, the inner has its width set as a
+   percentage by app.js. No chart library needed.
+   ------------------------------------------------------------ */
+.barRow {
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.barRow .top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.bar {
+  height: 9px;
+  background: var(--shell);
+  border-radius: 5px;
+  overflow: hidden;        /* keeps the inner bar inside the rounded corners */
+}
+
+.bar i {
+  display: block;          /* <i> is inline by default and would ignore height */
+  height: 100%;
+  background: var(--green);
+}
+
+/* app.js picks one of these classes based on the percentage */
+.bar i.warn   { background: var(--amber); }
+.bar i.danger { background: var(--red); }
+
+.barRow .meta {
+  font-size: 11.5px;
+  color: var(--soft);
+  margin-top: 3px;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--soft);
+  margin-top: 12px;
+}
+
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.swatch.green { background: var(--green); }
+.swatch.amber { background: var(--amber); }
+.swatch.red   { background: var(--red); }
+
+
+/* ------------------------------------------------------------
+   9. DASHBOARD SUMMARY CARDS
+
+   auto-fit with minmax means: fit as many 180px columns as the
+   screen allows, and share the leftover space between them.
+   One rule, works at every width, no media query needed.
+   ------------------------------------------------------------ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 16px;
+}
+
+.stat .k {
+  font-size: 12.5px;
+  color: var(--soft);
+  margin-bottom: 6px;
+}
+
+.stat .v {
+  font-size: 23px;
+  font-weight: 600;
+
+  /* makes every digit the same width, so columns of numbers
+     line up instead of jittering */
+  font-variant-numeric: tabular-nums;
+}
+
+.stat .u {
+  font-size: 12px;
+  color: var(--soft);
+  margin-top: 3px;
+}
+
+
+/* ------------------------------------------------------------
+   10. PIE CHARTS
+
+   Drawn with conic-gradient, which sweeps colours around a
+   circle. border-radius:50% turns the square into a circle.
+   app.js builds the gradient string from the real figures.
+   ------------------------------------------------------------ */
+.pieWrap {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.pieBox {
+  flex: 1;
+  min-width: 190px;
+  text-align: center;
+}
+
+.pie {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+}
+
+.pieBox .caption {
+  font-weight: 600;
+  font-size: 13.5px;
+  margin-bottom: 8px;
+}
+
+
+/* ------------------------------------------------------------
+   11. TABLES
+   ------------------------------------------------------------ */
+
+/* wrapper that lets a wide table scroll inside itself */
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;     /* single borders, not doubled */
+  font-size: 13.5px;
+}
+
+th,
+td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;           /* stops cells wrapping mid-value */
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+  background: var(--shell);
+}
+
+/* right-align numbers; they are easier to compare that way */
+td.n,
+th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tbody tr:hover {
+  background: #e8f1ec;
+}
+
+/* rows added during this session get a tint */
+tr.captured {
+  background: #e8f1ec;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--shell);
+  border: 1px solid var(--line);
+  margin: 2px 2px 0 0;
+}
+
+/* the shaded cells in the frequency matrix */
+.heat {
+  display: inline-block;
+  min-width: 32px;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.filters select,
+.filters input {
+  width: auto;
+  min-width: 140px;
+}
+
+.filters span {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.note {
+  font-size: 12.5px;
+  color: var(--soft);
+  margin: 12px 0 0;
+}
+
+
+/* ------------------------------------------------------------
+   12. TOAST MESSAGES
+
+   position:fixed pins them to the window, so they stay in the
+   corner no matter how far the page is scrolled.
+   ------------------------------------------------------------ */
+#toasts {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;             /* sits above everything else */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);   /* the coloured stripe */
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  box-shadow: 0 6px 18px rgba(20, 36, 48, 0.12);
+  animation: rise 0.2s ease-out;
+}
+
+.toast.warn  { border-left-color: var(--amber); }
+.toast.error { border-left-color: var(--red); }
+
+.toast strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ------------------------------------------------------------
+   13. ACCESSIBILITY
+   ------------------------------------------------------------ */
+
+/* A visible ring on whatever has keyboard focus. Removing this
+   makes the app unusable without a mouse. */
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Respects the setting some people turn on to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none; }
+}
+
+
+/* ------------------------------------------------------------
+   14. RESPONSIVE BREAKPOINTS
+
+   Everything above is the phone layout. These ADD to it as the
+   screen grows - that is what "mobile-first" means.
+   ------------------------------------------------------------ */
+
+/* Tablet and up: two columns side by side */
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Phone: turn the register table into stacked cards.
+
+   A nine-column table cannot fit on a phone. Rather than hide
+   columns or shrink the text, each row becomes its own small
+   card and the column name is printed beside each value using
+   the data-label attribute that app.js writes into every cell. */
+@media (max-width: 700px) {
+
+  #registerTable,
+  #registerTable tbody,
+  #registerTable tr,
+  #registerTable td {
+    display: block;
+    width: 100%;
+  }
+
+  #registerTable thead {
+    display: none;              /* the header row is not needed now */
+  }
+
+  #registerTable tr {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 6px;
+  }
+
+  #registerTable td {
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    white-space: normal;
+  }
+
+  /* prints the column name from the cell's data-label attribute */
+  #registerTable td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--soft);
+  }
+}
+
+/* Wider screens: give the toasts a fixed column on the right */
+@media (min-width: 640px) {
+  #toasts {
+    left: auto;
+    width: 350px;
+  }
+}
+
+
+/* ============================================================
+   15. THE SIGN-IN SCREEN
+
+   Added so login, sign-up and the terminal all live in one
+   page. The auth screen covers the window until an agent
+   signs in; then app.js hides it and shows the terminal.
+   ============================================================ */
+
+/* position:fixed with all four sides at 0 makes this cover the
+   whole window, whatever its size. z-index 100 puts it above
+   everything else including the sticky nav. */
+#authScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+
+  /* The login wall photo, shown sharp: no overlay and no blur.
+     It is portrait, so on a wide screen it fills the left side at
+     full height instead of being stretched (which blurs it). */
+  background: url("../media/login%20wall.jpg") left center / auto 100% no-repeat;
+  background-color: var(--shell);
+  padding: 24px 16px;
+  overflow-y: auto;          /* lets the card scroll on a short screen */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* app.js adds this class to hide a screen.
+
+   Note the selectors. A plain ".hidden" rule would NOT work
+   here, because #authScreen above sets display:flex and an id
+   selector always outranks a class selector - that is CSS
+   specificity. Writing "#authScreen.hidden" gives this rule an
+   id AND a class, so it wins. The plain .hidden is kept for any
+   ordinary element that has no id rule competing with it. */
+#authScreen.hidden,
+#appScreen.hidden,
+.hidden {
+  display: none;
+}
+
+.authCard {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 26px 24px;
+}
+
+/* ---------- the logo block ---------- */
+.authBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.authBrand .mark {
+  width: 46px;
+  height: 46px;
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: 10px;
+
+  /* flex centring: the three lines below centre the "WB"
+     both horizontally and vertically inside the square */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.authBrand h1 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.authBrand p {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+/* ---------- the two tabs ---------- */
+.authTabs {
+  display: flex;
+  gap: 4px;
+  background: var(--shell);
+  border-radius: 8px;
+  padding: 4px;
+  margin: 18px 0 20px;
+}
+
+.authTabs button {
+  flex: 1;
+  min-height: 38px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.authTabs button.active {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(20, 36, 48, 0.1);
+}
+
+/* Same show/hide trick as the main panels */
+.authPane {
+  display: none;
+}
+
+.authPane.active {
+  display: block;
+}
+
+.authPane .btn {
+  width: 100%;
+}
+
+/* ---------- the password box with its Show button ---------- */
+.pw {
+  position: relative;        /* so the button can sit inside it */
+}
+
+.pw input {
+  padding-right: 68px;       /* leaves room for the button */
+}
+
+.peek {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);   /* true vertical centring */
+
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  cursor: pointer;
+  padding: 6px 8px;
+}
+
+/* ---------- the password strength meter ---------- */
+.meter {
+  height: 5px;
+  background: var(--shell);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;                      /* app.js sets the real width */
+  background: var(--green);
+  border-radius: 3px;
+  transition: width 0.18s ease-out;   /* makes it slide, not jump */
+}
+
+.meter i.warn   { background: var(--amber); }
+.meter i.danger { background: var(--red); }
+
+/* ---------- small hint text under a field ---------- */
+.hint {
+  font-size: 12.5px;
+  color: var(--soft);
+  margin-top: 5px;
+}
+
+.hint.good { color: var(--green); font-weight: 500; }
+.hint.bad  { color: var(--red);   font-weight: 500; }
+
+/* ---------- the demo credentials box ---------- */
+.demo {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.demo summary {
+  cursor: pointer;
+  color: var(--soft);
+  font-weight: 600;
+}
+
+.demo table {
+  margin-top: 12px;
+  font-size: 12.5px;
+}
+
+.demo th,
+.demo td {
+  padding: 5px 6px;
+}
+
+/* ---------- the signed-in agent in the header ---------- */
+#signOutBtn {
+  background: none;
+  border: 1px solid #5d8398;
+  color: #d5e6ee;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#signOutBtn:hover {
+  color: #ffffff;
+  border-color: #6b7f88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter i { transition: none; }
+}
+
+
+/* ============================================================
+   16. DASHBOARD LAYOUT (follows the dashboard design image)
+
+   An "Over View" strip of icon cards on top, then a 3-column
+   grid: wide charts on the left two columns, a narrow ranking
+   card on the right, as in the reference design.
+   ============================================================ */
+.overview {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px 18px;
+  margin-bottom: 18px;
+}
+
+.overview h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: var(--side);
+}
+
+.overview .stats {
+  margin-bottom: 0;
+}
+
+/* each overview card: icon box on the left, figure on the right */
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #eef6f2;
+  border: 1.5px solid #9fc9b5;
+  border-radius: 12px;
+}
+
+.stat:nth-child(2) { background: #eef3f8; border-color: #a6c0d6; }
+.stat:nth-child(3) { background: #f1f5ee; border-color: #b4cfa3; }
+.stat:nth-child(4) { background: #fbf0ea; border-color: #e2a98c; }
+
+.stat .ico {
+  flex: 0 0 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #cfe8dc;
+  font-size: 19px;
+}
+
+.stat:nth-child(2) .ico { background: #cfe0ee; }
+.stat:nth-child(3) .ico { background: #d8e8c9; }
+.stat:nth-child(4) .ico { background: #f6d3c1; }
+
+.stat .v { font-size: 20px; line-height: 1.2; }
+.stat .k { margin: 2px 0 0; }
+
+.dashGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  margin-bottom: 18px;
+}
+
+.dashGrid .card h3 {
+  color: var(--side);
+  font-size: 16px;
+}
+
+/* the fills of the data bars take the dashboard's teal */
+#boothBars .bar i { background: #4f7f95; }
+#boothBars .bar { height: 10px; }
+
+@media (min-width: 1000px) {
+  .dashGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .dashGrid .wide { grid-column: span 2; }
+}
+
+main { padding-left: 28px; padding-right: 28px; }
+
+@media (max-width: 800px) {
+  main { padding-left: 16px; padding-right: 16px; }
+}
+
+
+/* Login: photo fills the screen on narrow (portrait) displays,
+   and the card sits in the free area beside it on wide ones. */
+@media (max-width: 900px) {
+  #authScreen {
+    background: url("../media/login%20wall.jpg") center / cover no-repeat;
+  }
+}
+
+@media (min-width: 901px) {
+  #authScreen {
+    padding-left: calc(100vh * 0.75 + 16px);   /* photo width = height x 3/4 */
+  }
+}

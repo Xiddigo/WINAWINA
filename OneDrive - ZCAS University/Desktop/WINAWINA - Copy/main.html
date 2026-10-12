@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  Wina Bwangu Web App - Client-Side Prototype
+  Assignment Logbook Exercise 2
+
+  This file holds the STRUCTURE of the page only.
+  - style.css  controls how it looks
+  - app.js     controls what it does
+
+  The page has four sections. Only one is visible at a time;
+  the buttons in the <nav> switch between them without the
+  page ever reloading. That is the "fluid navigation" the
+  assignment asks for.
+  ============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Tells a phone to use its real width instead of pretending
+       to be a desktop. Without this line the page looks tiny. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Wina Bwangu - Booth Terminal</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- ============================================================
+     THE SIGN-IN SCREEN
+
+     This sits on top of everything and covers the whole window.
+     app.js hides it once an agent signs in successfully, which
+     reveals the terminal underneath. Because it is the same page,
+     there is no way to skip past it.
+     ============================================================ -->
+<div id="authScreen">
+  <div class="authCard">
+
+    <div class="authBrand">
+      <div class="mark">WB</div>
+      <div>
+        <h1>Wina Bwangu</h1>
+        <p>Booth Terminal</p>
+      </div>
+    </div>
+
+    <!-- Two tabs: Sign in and Create account.
+         Same pattern as the main navigation - one handler,
+         data attributes decide which form shows. -->
+    <div class="authTabs">
+      <button id="tabLogin" class="active">Sign in</button>
+      <button id="tabRegister">Create account</button>
+    </div>
+
+    <!-- ---------- SIGN IN ---------- -->
+    <form id="loginForm" class="authPane active">
+      <p class="lead">Sign in with the credentials issued for your booth.</p>
+
+      <div class="field" id="field-loginUser">
+        <label for="loginUser">Username</label>
+        <input type="text" id="loginUser" placeholder="e.g. amal">
+        <div class="error"></div>
+      </div>
+
+      <div class="field" id="field-loginPass">
+        <label for="loginPass">Password</label>
+        <div class="pw">
+          <input type="password" id="loginPass" placeholder="Your password">
+          <button type="button" class="peek" data-for="loginPass">Show</button>
+        </div>
+        <div class="error"></div>
+      </div>
+
+      <button type="submit" class="btn" id="signInBtn">Sign in</button>
+
+      <!-- Shown so a marker can actually log in and try the app -->
+      <details class="demo">
+        <summary>Demo credentials</summary>
+        <table>
+          <tr><th>Username</th><th>Password</th><th>Booth</th></tr>
+          <tr><td>amal</td><td>wina2026</td><td>Wina1 - Lusaka CPD</td></tr>
+          <tr><td>chanda</td><td>libala21</td><td>Wina2 - Libala</td></tr>
+          <tr><td>mwila</td><td>kabwata21</td><td>Wina3 - Kabwata</td></tr>
+          <tr><td>bwalya</td><td>mandevu21</td><td>Wina4 - Mandevu</td></tr>
+          <tr><td>natasha</td><td>woodlands21</td><td>Wina5 - Woodlands</td></tr>
+          <tr><td>kelvin</td><td>matero21</td><td>Wina6 - Matero East</td></tr>
+        </table>
+      </details>
+    </form>
+
+    <!-- ---------- CREATE ACCOUNT ---------- -->
+    <form id="registerForm" class="authPane">
+      <p class="lead">New agents register here and are assigned to one booth.</p>
+
+      <div class="field" id="field-fullname">
+        <label for="fullname">Full name</label>
+        <input type="text" id="fullname" placeholder="e.g. Amal Mohamed Ali">
+        <div class="error"></div>
+      </div>
+
+      <div class="field" id="field-newUser">
+        <label for="newUser">Username <span class="sub">- lowercase letters and numbers</span></label>
+        <input type="text" id="newUser" placeholder="e.g. amal">
+        <!-- app.js writes "taken" or "available" here as you type -->
+        <div class="hint" id="userHint"></div>
+        <div class="error"></div>
+      </div>
+
+      <div class="field" id="field-newBooth">
+        <label for="newBooth">Mobile booth</label>
+        <select id="newBooth"><option value="">Select your booth</option></select>
+        <div class="error"></div>
+      </div>
+
+      <div class="field" id="field-newPass">
+        <label for="newPass">Password <span class="sub">- at least 8 characters</span></label>
+        <div class="pw">
+          <input type="password" id="newPass" placeholder="Choose a password">
+          <button type="button" class="peek" data-for="newPass">Show</button>
+        </div>
+        <!-- the strength meter bar -->
+        <div class="meter"><i id="meterBar"></i></div>
+        <div class="hint" id="strengthHint">Use letters, numbers and a symbol.</div>
+        <div class="error"></div>
+      </div>
+
+      <div class="field" id="field-confirm">
+        <label for="confirm">Confirm password</label>
+        <input type="password" id="confirm" placeholder="Type it again">
+        <div class="error"></div>
+      </div>
+
+      <button type="submit" class="btn" id="createBtn">Create account</button>
+    </form>
+
+  </div>
+</div>
+
+
+<!-- ============================================================
+     THE TERMINAL
+
+     Hidden until sign-in succeeds. app.js removes the "hidden"
+     class from this wrapper.
+     ============================================================ -->
+<div id="appScreen" class="hidden">
+
+<aside class="sidebar">
+  <div class="profile">
+    <div class="avatar" id="avatar">WB</div>
+    <div class="pname">Wina Bwangu</div>
+    <!-- app.js writes the signed-in agent's name and booth here -->
+    <span id="agentName"></span>
+  </div>
+
+  <!-- Each button carries a "data-panel" attribute holding the id
+       of the section it opens. app.js reads that attribute, so one
+       piece of code handles every button. -->
+  <nav id="tabs">
+    <button data-panel="capture" class="active"><span class="ico">&#9998;</span>Capture</button>
+    <button data-panel="register"><span class="ico">&#9776;</span>Register</button>
+    <button data-panel="dashboard"><span class="ico">&#9638;</span>Dashboard</button>
+    <button data-panel="booths"><span class="ico">&#9873;</span>Booths &amp; Services</button>
+  </nav>
+
+  <button id="signOutBtn">Sign out</button>
+</aside>
+
+<div class="content">
+
+<header class="topbar">
+  <h1 id="welcomeMsg">Welcome!</h1>
+  <p>Booth Terminal &middot; February 2021</p>
+  <!-- app.js writes the transaction count into this span -->
+  <span id="txCount">0 transactions</span>
+</header>
+
+
+<main>
+
+<!-- ============================================================
+     SECTION 1 - CAPTURE A TRANSACTION
+
+     This is the main form. The agent chooses a booth, then a
+     service that booth offers, then types an amount.
+     ============================================================ -->
+<section id="capture" class="panel active">
+
+  <h2>Capture a transaction</h2>
+  <p class="lead">
+    Choose the booth, then a service that booth offers. The terminal
+    refuses any transaction larger than the credit left on that service.
+  </p>
+
+  <div class="grid">
+
+    <!-- ---------- the form ---------- -->
+    <div class="card">
+      <h3>New transaction</h3>
+
+      <!-- Transaction ID: read-only, because app.js generates it -->
+      <div class="field">
+        <label for="txId">Transaction ID <span class="sub">- generated automatically</span></label>
+        <input type="text" id="txId" readonly>
+      </div>
+
+      <!-- Booth dropdown.
+           The <option> list is EMPTY here on purpose - app.js fills
+           it from the LOCATIONS data. That way the booth list lives
+           in one place only. -->
+      <div class="field" id="field-booth">
+        <label for="booth">Mobile booth</label>
+        <select id="booth">
+          <option value="">Select a booth</option>
+        </select>
+        <div class="readout"><span>Location</span><b id="locationOut">-</b></div>
+        <div class="error"></div>
+      </div>
+
+      <!-- Service dropdown.
+           Starts disabled. app.js enables it and fills it with only
+           the services the chosen booth actually offers. -->
+      <div class="field" id="field-service">
+        <label for="service">Service <span class="sub">- only what this booth offers</span></label>
+        <select id="service" disabled>
+          <option value="">Select a booth first</option>
+        </select>
+        <div class="readout"><span>Revenue per kwacha</span><b id="rateOut">-</b></div>
+        <div class="readout"><span>Credit remaining</span><b id="remainingOut">-</b></div>
+        <div class="error"></div>
+      </div>
+
+      <!-- Amount box -->
+      <div class="field" id="field-amount">
+        <label for="amount">Transaction amount <span class="sub">- ZMW</span></label>
+        <input type="number" id="amount" min="1" step="1" placeholder="e.g. 1250">
+        <div class="error"></div>
+      </div>
+
+      <!-- Live calculation. app.js updates these on every keystroke. -->
+      <div class="calc">
+        <div><span>Principal</span><span id="calcPrincipal">K0.00</span></div>
+        <div><span>Commission revenue</span><span id="calcRevenue">K0.00</span></div>
+        <div><span>VAT at 16%</span><span id="calcTax">K0.00</span></div>
+        <div class="total"><span>Amount after tax</span><span id="calcNet">K0.00</span></div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn" id="saveBtn">Record transaction</button>
+        <button class="btn ghost" id="clearBtn">Clear</button>
+      </div>
+    </div>
+
+    <!-- ---------- credit remaining, per service ---------- -->
+    <div class="card">
+      <h3>Credit available this month</h3>
+      <!-- app.js builds the data bars inside this div -->
+      <div id="creditBars"></div>
+
+      <div class="legend">
+        <span><i class="swatch green"></i>Under 75% used</span>
+        <span><i class="swatch amber"></i>75 to 90%</span>
+        <span><i class="swatch red"></i>Over 90%</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 2 - TRANSACTION REGISTER
+
+     A table of every transaction, with filters above it.
+     ============================================================ -->
+<section id="register" class="panel">
+
+  <h2>Transaction register</h2>
+  <p class="lead">All 308 transactions from the case study, plus anything captured here.</p>
+
+  <div class="card">
+
+    <div class="filters">
+      <select id="filterBooth"><option value="">All booths</option></select>
+      <select id="filterService"><option value="">All services</option></select>
+      <input type="text" id="filterSearch" placeholder="Search ID or location">
+      <button class="btn ghost" id="filterReset">Reset</button>
+      <span id="filterCount"></span>
+    </div>
+
+    <!-- The wrapper lets the table scroll sideways on a narrow screen
+         instead of pushing the whole page out of shape. -->
+    <div class="scroll">
+      <table id="registerTable">
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Booth</th>
+            <th>Location</th>
+            <th>Service</th>
+            <th class="n">Rate</th>
+            <th class="n">Amount</th>
+            <th class="n">Revenue</th>
+            <th class="n">Tax</th>
+            <th class="n">After tax</th>
+          </tr>
+        </thead>
+        <!-- app.js fills this tbody -->
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="pager">
+      <span id="pageInfo"></span>
+      <span>
+        <button class="btn ghost" id="prevPage">Previous</button>
+        <button class="btn ghost" id="nextPage">Next</button>
+      </span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 3 - DASHBOARD
+
+     Every figure here is calculated from the transaction list,
+     so it updates the moment a new transaction is recorded.
+     ============================================================ -->
+<section id="dashboard" class="panel">
+
+  <h2>Dashboard</h2>
+  <p class="lead">Recalculated from the register every time a transaction is recorded.</p>
+
+  <!-- the four summary cards -->
+  <div class="overview">
+    <h3>Over View</h3>
+    <div id="statCards" class="stats"></div>
+  </div>
+
+  <div class="dashGrid">
+    <div class="card wide">
+      <h3>Company totals</h3>
+      <div id="pies"></div>
+    </div>
+    <div class="card">
+      <h3>Top booths by revenue</h3>
+      <div id="boothBars"></div>
+    </div>
+
+    <div class="card wide">
+      <h3>Monthly limit consumption</h3>
+      <div id="limitBars"></div>
+    </div>
+    <div class="card">
+      <h3>Tax obligation by service</h3>
+      <div id="taxBars"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Service frequency by booth</h3>
+    <div class="scroll">
+      <table id="freqTable"></table>
+    </div>
+    <p class="note">A dash means the booth does not offer that service at all.</p>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     SECTION 4 - BOOTHS AND SERVICES
+
+     The reference data from Tables 1 and 2 of the case study.
+     Shown so a marker can see where the dropdowns get their
+     values from.
+     ============================================================ -->
+<section id="booths" class="panel">
+
+  <h2>Booths &amp; services</h2>
+  <p class="lead">The reference data behind the dropdowns.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Booth network</h3>
+      <div class="scroll">
+        <table id="boothTable">
+          <thead>
+            <tr><th>Booth</th><th>Location</th><th>Services offered</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Service limits</h3>
+      <div class="scroll">
+        <table id="serviceTable">
+          <thead>
+            <tr><th>Service</th><th class="n">Monthly limit</th><th class="n">Revenue / kwacha</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+</div><!-- end of .content -->
+
+</div><!-- end of #appScreen -->
+
+
+<!-- Toast messages appear in here. It starts empty; app.js
+     adds a div for each message and removes it after 5 seconds. -->
+<div id="toasts"></div>
+
+
+<!-- The script goes at the END of the body, not in the head.
+     The browser reads this file top to bottom, so by the time it
+     reaches this line every element above already exists. Put the
+     script in the head instead and getElementById returns null. -->
+<script src="javascript/app.js"></script>
+
+</body>
+</html>
